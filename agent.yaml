@@ -1,0 +1,42 @@
+# ECC 1.10.0 Configuration for Kilo / Duan3
+# Everything Claude Code - Optimized Agent Harness
+name: ECC Enhanced Kilo Agent
+version: 1.10.0
+origin: https://github.com/affaan-m/everything-claude-code
+
+system:
+  imports:
+    - ./rules/common/*.md
+    - ./rules/typescript/*.md
+    - ./rules/python/*.md
+    - ./rules/golang/*.md
+    - ./agents/*.md
+    - ./skills/*/SKILL.md
+
+  hooks:
+    post_edit: /review
+
+settings:
+  max_context_tokens: 128000
+  auto_compact: true
+  verification_loop: enabled
+  agent_shield: warning
+
+localization:
+  language: vi
+  code_comments: vi
+  output_tone: technical
+  skip_greetings: true
+
+performance:
+  token_optimization: aggressive
+  auto_compact_threshold: 90000
+  parallel_tasks: 3
+
+commands:
+  /plan: "@planner Plan this feature"
+  /review: "@code-reviewer Review all recent changes"
+  /tdd: "@tdd-guide Write tests first, then implement the feature"
+  /security-scan: "@security-reviewer Review the code for security issues"
+  /build-fix: "@build-error-resolver Diagnose and fix the failing build"
+  /e2e: "@e2e-runner Validate the end-to-end flows"
